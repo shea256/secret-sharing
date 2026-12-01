@@ -39,6 +39,8 @@ def random_polynomial(degree, intercept, upper_bound):
     return coefficients
 
 
+# Share x-coordinates are intentionally the sequential values 1..num_points;
+# no random x is sampled, so duplicate coordinates cannot occur.
 def get_polynomial_points(coefficients, num_points, prime):
     """ Calculates the first n polynomial points.
         [ (1, f(1)), (2, f(2)), ... (n, f(n)) ]

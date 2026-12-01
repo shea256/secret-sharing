@@ -107,6 +107,7 @@ class SecretSharer():
         pass
 
     @classmethod
+    # Parameter validation is delegated to secret_int_to_points (2 <= k <= n).
     def split_secret(cls, secret_string, share_threshold, num_shares):
         secret_int = charset_to_int(secret_string, cls.secret_charset)
         points = secret_int_to_points(secret_int, share_threshold, num_shares)
@@ -116,6 +117,7 @@ class SecretSharer():
         return shares
 
     @classmethod
+    # Modular interpolation is implemented in modular_lagrange_interpolation.
     def recover_secret(cls, shares):
         points = []
         for share in shares:
